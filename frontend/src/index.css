@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body, #root {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #0f1117;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #1a1d2e; }
+  ::-webkit-scrollbar-thumb { background: #3b4070; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(26, 29, 46, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .search-input {
+    width: 100%;
+    background: rgba(36, 39, 64, 0.9);
+    border: 1.5px solid rgba(124, 58, 237, 0.3);
+    border-radius: 999px;
+    padding: 14px 52px 14px 52px;
+    font-size: 1rem;
+    color: #f1f5f9;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .search-input::placeholder { color: #64748b; }
+
+  .search-input:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15), 0 0 20px rgba(124, 58, 237, 0.2);
+  }
+
+  .suggestion-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.12s ease;
+    border-radius: 8px;
+  }
+
+  .suggestion-row:hover,
+  .suggestion-row.selected {
+    background: rgba(124, 58, 237, 0.15);
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-hit  { background: rgba(16,185,129,0.15); color: #10b981; }
+  .badge-miss { background: rgba(239,68,68,0.15);  color: #ef4444; }
+  .badge-trending { background: rgba(245,158,11,0.15); color: #f59e0b; }
+  .badge-purple   { background: rgba(124,58,237,0.15); color: #a78bfa; }
+
+  .stats-bar {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #64748b;
+    padding: 8px 16px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+}
